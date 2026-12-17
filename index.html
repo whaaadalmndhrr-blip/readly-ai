@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101b33">
+<title>Readly AI — Learn smarter. Read better.</title>
+<style>
+:root{--navy:#101b33;--blue:#4263eb;--muted:#6c7890;--line:#e8edf5;--bg:#f7f9fc;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--navy);font:15px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+button,select{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:0 24px}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.7px}.brand span{color:var(--blue)}
+.navright{display:flex;align-items:center;gap:20px}.nav a{color:var(--muted);text-decoration:none;font-weight:600}
+select{border:1px solid var(--line);border-radius:10px;padding:9px 12px;background:#fff;color:var(--navy)}
+.hero{padding:58px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:35px;align-items:center}
+.eyebrow{color:var(--blue);font-size:12px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase}
+h1{font-size:clamp(38px,6vw,62px);line-height:1.06;letter-spacing:-2.5px;margin:13px 0 18px;max-width:650px}
+.lead{font-size:17px;color:var(--muted);max-width:570px;margin:0 0 25px}
+.primary{background:var(--blue);color:#fff;border:0;border-radius:12px;padding:13px 19px;font-weight:750;box-shadow:0 8px 22px #4263eb30}
+.secondary{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:12px;padding:12px 17px;font-weight:700}
+.heroactions{display:flex;gap:10px;flex-wrap:wrap}
+.preview{background:linear-gradient(145deg,#e9efff,#f7f9ff);border:1px solid #e0e8ff;border-radius:24px;padding:24px;min-height:270px}
+.previewcard{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 15px 35px #23345b0d}
+.minirow{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;font-weight:700}
+.progress{height:7px;background:#edf1f8;border-radius:20px;overflow:hidden;margin:10px 0 18px}.progress i{display:block;width:62%;height:100%;background:var(--blue);border-radius:20px}
+.preview h3{margin:0 0 7px;font-size:19px}.preview p{color:var(--muted);margin:0}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:24px 0 15px}
+.sectionhead h2{margin:0;font-size:25px;letter-spacing:-.7px}.muted{color:var(--muted)}
+.levels{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.level{background:#fff;border:1px solid var(--line);border-radius:14px;padding:15px 10px;text-align:center;color:var(--navy);font-weight:800}
+.level small{display:block;color:var(--muted);font-weight:500;font-size:11px}.level.active{border-color:#9aafff;background:#f0f3ff;color:var(--blue)}
+.workspace{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin:26px 0 60px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px}
+.panel h2,.panel h3{margin:0 0 7px}.tag{display:inline-block;background:#eef2ff;color:#3555d8;border-radius:30px;padding:4px 10px;font-size:11px;font-weight:800}
+.reading{color:#34415a;font-size:16px;line-height:1.85;margin:17px 0}
+.question{border-top:1px solid var(--line);padding-top:16px;margin-top:16px}
+.option{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;color:var(--navy)}
+.option:hover{border-color:#9aafff}.option.correct{background:#eaf8f0;border-color:#6ac28d}.option.wrong{background:#fff0f0;border-color:#e99}
+.feedback{font-weight:700;margin-top:10px;min-height:25px}.word{padding:12px 0;border-bottom:1px solid var(--line)}.word:last-child{border:0}.word b{display:block}.word span{color:var(--muted);font-size:13px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+[dir=rtl] body{text-align:right}[dir=rtl] .nav,[dir=rtl] .navright,[dir=rtl] .heroactions{flex-direction:row-reverse}
+@media(max-width:760px){.hero,.workspace{grid-template-columns:1fr}.hero{padding-top:38px}.levels{grid-template-columns:repeat(3,1fr)}.nav a{display:none}.shell{padding:0 17px}.preview{min-height:220px}}
+</style>
+</head>
+<body>
+<header><div class="shell nav">
+  <div class="brand">Readly<span>AI</span></div>
+  <div class="navright"><a href="#practice" data-i="practiceNav">Practice</a><a href="#levels" data-i="levelsNav">Levels</a>
+  <select id="lang" aria-label="Interface language"><option value="en">English</option><option value="ar">العربية</option><option value="ms">Bahasa Melayu</option></select></div>
+</div></header>
+<main class="shell">
+<section class="hero">
+ <div><div class="eyebrow" data-i="eyebrow">YOUR DAILY READING COMPANION</div>
+ <h1 data-i="headline">Build your English, one story at a time.</h1>
+ <p class="lead" data-i="lead">Read short, level-based stories, learn useful vocabulary, and check your understanding with quick quizzes.</p>
+ <div class="heroactions"><button class="primary" onclick="document.querySelector('#practice').scrollIntoView({behavior:'smooth'})" data-i="start">Start reading</button><button class="secondary" onclick="document.querySelector('#levels').scrollIntoView({behavior:'smooth'})" data-i="explore">Explore levels</button></div>
+ </div>
+ <div class="preview"><div class="previewcard"><div class="minirow"><span data-i="today">TODAY'S LEARNING</span><span>✦ 01</span></div><div class="progress"><i></i></div><h3 data-i="previewTitle">A small step every day</h3><p data-i="previewText">A short reading session can help you grow your vocabulary and confidence.</p></div></div>
+</section>
+<section id="levels"><div class="sectionhead"><div><div class="eyebrow" data-i="choose">CHOOSE YOUR LEVEL</div><h2 data-i="levelsTitle">Learn at your pace</h2></div><span class="muted" data-i="five">5 levels</span></div>
+<div class="levels"><button class="level active" data-level="A1">A1<small>Beginner</small></button><button class="level" data-level="A2">A2<small>Elementary</small></button><button class="level" data-level="B1">B1<small>Intermediate</small></button><button class="level" data-level="B2">B2<small>Upper intermediate</small></button><button class="level" data-level="C1">C1<small>Advanced</small></button></div></section>
+<section class="workspace" id="practice">
+ <article class="panel"><span class="tag" id="levelTag">A1 · BEGINNER</span><h2 id="storyTitle" style="margin-top:13px">A Walk in the Park</h2>
+ <p class="reading" id="story">Mina likes to walk in the park every morning. She sees green trees and hears birds singing. Today, she takes a small notebook with her. She writes down three new English words. Mina feels happy because she learns something new every day.</p>
+ <div class="question"><h3 data-i="question">Check your understanding</h3><p id="questionText">What does Mina take to the park?</p>
+ <button class="option" data-answer="A small notebook">A small notebook</button><button class="option" data-answer="A red bicycle">A red bicycle</button><button class="option" data-answer="A cup of tea">A cup of tea</button>
+ <div class="feedback" id="feedback" aria-live="polite"></div></div>
+ </article>
+ <aside class="panel"><div class="eyebrow" data-i="vocab">VOCABULARY</div><h2 data-i="words">Useful words</h2>
+ <div class="word"><b>Notebook</b><span data-i="w1">A small book for writing notes.</span></div>
+ <div class="word"><b>Every day</b><span data-i="w2">Each day; daily.</span></div>
+ <div class="word"><b>Learn</b><span data-i="w3">To get knowledge or a new skill.</span></div>
+ <div class="sectionhead"><h3 data-i="progress">Your progress</h3><span class="tag" id="score">0 / 1</span></div><div class="progress"><i id="scorebar" style="width:0%"></i></div><p class="muted" style="font-size:13px" data-i="progressNote">Your practice score is saved on this device.</p>
+ </aside>
+</section>
+</main>
+<footer><div class="shell">© 2026 Readly AI · <span data-i="footer">Learn smarter. Read better.</span><br><small>Prototype version — sample lesson content. No account or AI service connected yet.</small></div></footer>
+<script>
+const translations={
+en:{practiceNav:"Practice",levelsNav:"Levels",eyebrow:"YOUR DAILY READING COMPANION",headline:"Build your English, one story at a time.",lead:"Read short, level-based stories, learn useful vocabulary, and check your understanding with quick quizzes.",start:"Start reading",explore:"Explore levels",today:"TODAY'S LEARNING",previewTitle:"A small step every day",previewText:"A short reading session can help you grow your vocabulary and confidence.",choose:"CHOOSE YOUR LEVEL",levelsTitle:"Learn at your pace",five:"5 levels",question:"Check your understanding",vocab:"VOCABULARY",words:"Useful words",w1:"A small book for writing notes.",w2:"Each day; daily.",w3:"To get knowledge or a new skill.",progress:"Your progress",progressNote:"Your practice score is saved on this device.",footer:"Learn smarter. Read better."},
+ar:{practiceNav:"التدريب",levelsNav:"المستويات",eyebrow:"رفيقك اليومي للقراءة",headline:"طوّر لغتك الإنجليزية، قصةً بعد قصة.",lead:"اقرأ نصوصاً قصيرة تناسب مستواك، وتعلّم مفردات مفيدة، واختبر فهمك بأسئلة سريعة.",start:"ابدأ القراءة",explore:"استكشف المستويات",today:"تعلّم اليوم",previewTitle:"خطوة صغيرة كل يوم",previewText:"جلسة قراءة قصيرة تساعدك على تطوير مفرداتك وثقتك.",choose:"اختر مستواك",levelsTitle:"تعلّم حسب وتيرتك",five:"5 مستويات",question:"اختبر فهمك",vocab:"المفردات",words:"كلمات مفيدة",w1:"دفتر صغير لتدوين الملاحظات.",w2:"كل يوم؛ يومياً.",w3:"اكتساب معرفة أو مهارة جديدة.",progress:"تقدمك",progressNote:"يُحفظ تقييم تدريبك على هذا الجهاز.",footer:"تعلّم بذكاء. اقرأ بشكل أفضل."},
+ms:{practiceNav:"Latihan",levelsNav:"Tahap",eyebrow:"TEMAN BACAAN HARIAN ANDA",headline:"Bina bahasa Inggeris anda, satu cerita pada satu masa.",lead:"Baca cerita pendek mengikut tahap, pelajari kosa kata berguna dan uji kefahaman anda.",start:"Mula membaca",explore:"Lihat tahap",today:"PEMBELAJARAN HARI INI",previewTitle:"Langkah kecil setiap hari",previewText:"Sesi membaca ringkas membantu meningkatkan kosa kata dan keyakinan anda.",choose:"PILIH TAHAP ANDA",levelsTitle:"Belajar mengikut rentak anda",five:"5 tahap",question:"Uji kefahaman anda",vocab:"KOSA KATA",words:"Perkataan berguna",w1:"Buku kecil untuk menulis nota.",w2:"Setiap hari.",w3:"Mendapat pengetahuan atau kemahiran baharu.",progress:"Kemajuan anda",progressNote:"Skor latihan disimpan pada peranti ini.",footer:"Belajar dengan bijak. Baca dengan lebih baik."}
+};
+let score=Number(localStorage.getItem("readlyScore")||0);
+function updateScore(){document.querySelector("#score").textContent=score+" / 1";document.querySelector("#scorebar").style.width=(score?100:0)+"%";}
+document.querySelectorAll(".option").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".option").forEach(b=>b.classList.remove("correct","wrong"));const ok=btn.dataset.answer==="A small notebook";btn.classList.add(ok?"correct":"wrong");document.querySelector("#feedback").textContent=ok?"Correct! Well done.":"Not quite. Try again!";if(ok){score=1;localStorage.setItem("readlyScore",score);updateScore();}}));
+document.querySelectorAll(".level").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll(".level").forEach(b=>b.classList.remove("active"));btn.classList.add("active");document.querySelector("#levelTag").textContent=btn.dataset.level+" · "+btn.textContent.trim().split("\n")[1].toUpperCase();document.querySelector("#feedback").textContent="Level selected. More lessons will be added in the next version."; }));
+document.querySelector("#lang").addEventListener("change",e=>{const lang=e.target.value;document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-i]").forEach(el=>el.textContent=translations[lang][el.dataset.i]);});
+updateScore();
+</script>
+</body></html>
